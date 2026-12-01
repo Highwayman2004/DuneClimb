@@ -7,6 +7,7 @@ public class Magnet : MonoBehaviour
 {
     [SerializeField] XRSimpleInteractable interactable;
     [SerializeField] Transform lever;
+    [SerializeField] UpgradeSO magnetUpgrade;
     [SerializeField] float maxMove;
     [SerializeField] float activateDistance;
     [SerializeField] float returnSpeed;
@@ -17,7 +18,8 @@ public class Magnet : MonoBehaviour
     float totalCalculatedPos;
     float keyboardPos;
     bool useKeyboard;
-    bool activated = false;
+
+    int usesLeft = 0;
 
     void Start()
     {
@@ -27,6 +29,9 @@ public class Magnet : MonoBehaviour
         totalCalculatedPos = 0;
         keyboardPos = 0;
         handStartingPos = 0;
+
+        usesLeft = (int)magnetUpgrade.Value;
+        interactable.gameObject.SetActive(usesLeft > 0);
     }
 
     public void SetForKeyboard()
@@ -51,7 +56,8 @@ public class Magnet : MonoBehaviour
         {
             if (Keyboard.current.mKey.wasPressedThisFrame)
             {
-                Activate();
+                if(usesLeft > 0)
+                    Activate();
             }
         }
         else
@@ -60,7 +66,7 @@ public class Magnet : MonoBehaviour
             {
                 ProcessLevelPositionTracking();
 
-                if (!activated && totalCalculatedPos > activateDistance)
+                if (usesLeft > 0 && totalCalculatedPos > activateDistance)
                     Activate();
             }
             else
@@ -94,8 +100,7 @@ public class Magnet : MonoBehaviour
 
     void Activate()
     {
-        //activated = true;
-
+        usesLeft--;
         LootManager.Instance.CollectNearby(transform.position, collectDistance);
     }
 }

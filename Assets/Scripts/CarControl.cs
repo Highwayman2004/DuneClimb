@@ -11,6 +11,8 @@ public class CarControl : MonoBehaviour
     [SerializeField] Phone phone;
     [SerializeField] Magnet magnet;
     [Space]
+    [SerializeField] UpgradeSO speedUpgrade;
+    [Space]
     [SerializeField] float motorTorque = 2000f;
     [SerializeField] float brakeTorque = 2000f;
     [SerializeField] float maxSpeed = 20f;
@@ -51,12 +53,12 @@ public class CarControl : MonoBehaviour
     void FixedUpdate()
     {
         float forwardSpeed = Vector3.Dot(transform.forward, rigidBody.linearVelocity);
-        float speedFactor = Mathf.InverseLerp(0, maxSpeed, Mathf.Abs(forwardSpeed));
+        float speedFactor = Mathf.InverseLerp(0, maxSpeed * (1 + speedUpgrade.Value), Mathf.Abs(forwardSpeed));
 
         float steeringFactor = steeringWheel.GetNormalizedSteeringValue();
         float power = fuelController.HasFuel ? gearLever.GetNormalizedSpeedValue() : -Mathf.Sign(forwardSpeed);
 
-        float currentMotorTorque = Mathf.Lerp(motorTorque, 0, speedFactor);
+        float currentMotorTorque = Mathf.Lerp(motorTorque, 0, speedFactor) * (1 + speedUpgrade.Value);
         float currentSteerRange = Mathf.Lerp(steeringRange, steeringRangeAtMaxSpeed, speedFactor);
 
         bool isAccelerating = Mathf.Sign(power) == Mathf.Sign(forwardSpeed);

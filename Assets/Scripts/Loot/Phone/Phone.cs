@@ -15,6 +15,7 @@ public class Phone : MonoBehaviour
     [SerializeField] Transform sleepScreen;
     [SerializeField] TMP_Text distanceText;
     [SerializeField] float sleepTime;
+    [SerializeField] UpgradeSO sleepUpgrade;
 
     [SerializeField] SpawningData spawningData; 
     [SerializeField] NoiseData noiseData; 
@@ -116,7 +117,7 @@ public class Phone : MonoBehaviour
 
     IEnumerator WaitToSleep()
     {
-        yield return new WaitForSeconds(sleepTime);
+        yield return new WaitForSeconds(sleepTime * (1 + sleepUpgrade.Value));
         sleepScreen.gameObject.SetActive(true);
         sleepCoroutine = null;
     }

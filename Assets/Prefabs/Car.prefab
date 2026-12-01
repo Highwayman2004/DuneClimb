@@ -216,7 +216,8 @@ MonoBehaviour:
   marker: {fileID: 6006147409506541013}
   sleepScreen: {fileID: 3339386620548503837}
   distanceText: {fileID: 5377073673335555481}
-  sleepTime: 20
+  sleepTime: 10
+  sleepUpgrade: {fileID: 11400000, guid: 2fe8b5fdcaa04e146b85317ebd80cd0e, type: 2}
   spawningData: {fileID: 0}
   noiseData: {fileID: 0}
   terrainData: {fileID: 0}
@@ -1073,7 +1074,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef998de487716604699c0b3a1eca861d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapCollector
-  collectRadius: 15
+  collectRadius: 12
+  collectUpgrade: {fileID: 11400000, guid: 84c6e1fcca22e264d8e38b5ca7c07c67, type: 2}
 --- !u!1 &2229772874982037815
 GameObject:
   m_ObjectHideFlags: 0
@@ -2309,11 +2311,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47459dfc8119ec7429b13a85f9d9cc2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FuelController
-  maxFuel: 1000
+  maxFuel: 60
   minFuelUse: 1
   maxFuelUse: 5
   maxUseSpeed: 30
   Needle: {fileID: 574972032410998948}
+  maxFuelUpgrade: {fileID: 11400000, guid: 18e526ad4f2ee8e4481c012553141e4e, type: 2}
   fullFuelAngle: 0
   emptyFuelAngle: -270
 --- !u!1 &4321930243798849965
@@ -4035,7 +4038,7 @@ Transform:
   m_GameObject: {fileID: 6445653256127690781}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.39, y: 1.37, z: 2.98}
+  m_LocalPosition: {x: 1.02, y: 1.03, z: 2.22}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4212,6 +4215,55 @@ MonoBehaviour:
   maxMove: 0.15
   keyboardMoveSpeed: 0.15
   keyboardPosition: {fileID: 1115784766447436232}
+--- !u!1 &7301836625196452068
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4714531061466929938}
+  - component: {fileID: 6809280043057761692}
+  m_Layer: 3
+  m_Name: GroundCheck
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4714531061466929938
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7301836625196452068}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.94, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2011908202453670415}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6809280043057761692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7301836625196452068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79b81c01880590c48a110c6cbe369614, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GroundCheck
+  mask:
+    serializedVersion: 2
+    m_Bits: 512
+  distanceCheck: 1
+  minTimeForSound: 0.5
 --- !u!1 &7391258694670791082
 GameObject:
   m_ObjectHideFlags: 0
@@ -4291,6 +4343,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Magnet
   interactable: {fileID: 2061580241493439610}
   lever: {fileID: 3759678663537520392}
+  magnetUpgrade: {fileID: 11400000, guid: 68f92f862425d534d88959fd7b467484, type: 2}
   maxMove: 0.2
   activateDistance: 0.15
   returnSpeed: 0.75
@@ -4320,7 +4373,7 @@ Transform:
   m_GameObject: {fileID: 7772547071115122206}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.39, y: 0.5, z: -0.006000042}
+  m_LocalPosition: {x: 0.93, y: 0.5, z: -0.006000042}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4701,6 +4754,7 @@ Transform:
   - {fileID: 5206712825135819223}
   - {fileID: 4791190000486402126}
   - {fileID: 8520673933248049539}
+  - {fileID: 4714531061466929938}
   - {fileID: 8447139037817319396}
   - {fileID: 4975335967121169805}
   - {fileID: 1760199741829710806}
@@ -4756,9 +4810,10 @@ MonoBehaviour:
   fuelController: {fileID: 8413249530421746319}
   phone: {fileID: 6769938817209183070}
   magnet: {fileID: 1077579916806486782}
-  motorTorque: 8000
+  speedUpgrade: {fileID: 11400000, guid: cf7741960c1eb83468112ee41a465e2d, type: 2}
+  motorTorque: 3000
   brakeTorque: 70000
-  maxSpeed: 20
+  maxSpeed: 12
   steeringRange: 25
   steeringRangeAtMaxSpeed: 10
   centreOfGravityOffset: -2

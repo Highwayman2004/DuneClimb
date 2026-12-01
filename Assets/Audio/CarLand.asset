@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85dbd72e9723e554ea75afc920d4c5cc, type: 3}
+  m_Name: CarLand
+  m_EditorClassIdentifier: Assembly-CSharp::Ravernt.Audio.Sound
+  soundName: car_land
+  soundClips:
+  - {fileID: 8300000, guid: 514f3b8d26665ee49b36e0b00127f14e, type: 3}
+  minPitch: 1
+  maxPitch: 1.5
+  volume: 0.45
+  cooldown: 0.05
+  delay: 0
+  lastTimePlayed: 54.63327

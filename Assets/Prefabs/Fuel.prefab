@@ -129,7 +129,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FuelCan
   collider: {fileID: 2185069061716888063}
   spawnId: 0
-  refillAmount: 50
+  refillAmount: 40
+  refillUpgrade: {fileID: 11400000, guid: 5b69e0905a1e60d4fa6741796d9d2072, type: 2}
   visuals: {fileID: 5185067863997374676}
   rotationSpeed: 100
   collectTime: 0.5

@@ -7,6 +7,7 @@ public class FuelController : Singleton<FuelController>
     [SerializeField] float maxFuelUse;
     [SerializeField] float maxUseSpeed;
     [SerializeField] Transform Needle;
+    [SerializeField] UpgradeSO maxFuelUpgrade;
 
     [SerializeField] float fullFuelAngle = -45f;
     [SerializeField] float emptyFuelAngle = -135f;
@@ -18,6 +19,8 @@ public class FuelController : Singleton<FuelController>
 
     void Awake()
     {
+        maxFuel *= (1 + maxFuelUpgrade.Value);
+
         fuel = maxFuel;
         initialNeedleRotation = Needle.localRotation;
         UpdateVisuals();

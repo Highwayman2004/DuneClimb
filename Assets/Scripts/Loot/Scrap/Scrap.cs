@@ -13,6 +13,8 @@ public class Scrap : Loot
     [SerializeField] float pickupSpeed;
     [SerializeField] float speedIncrease;
     [SerializeField] float rotationSpeed;
+    [Space]
+    [SerializeField] AudioSource pickupSound;
 
     bool collected = false;
 
@@ -34,6 +36,9 @@ public class Scrap : Loot
         base.Collect();
         collected = true;
         transform.SetParent(ScrapManager.Instance.ScrapHolder);
+
+        pickupSound.pitch = Random.Range(0.6f, 1.2f);
+        pickupSound.Play();
 
         ScrapManager.Instance.AddValue(value);
         StartCoroutine(PlayCollectionAnimation());
@@ -75,6 +80,7 @@ public class Scrap : Loot
             yield return null;
         }
 
+        AudioManager.PlaySound("pickup_finish");
         Release();
     }
 

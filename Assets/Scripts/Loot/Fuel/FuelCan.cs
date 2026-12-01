@@ -4,6 +4,7 @@ using UnityEngine;
 public class FuelCan : Loot
 {
     [SerializeField] float refillAmount;
+    [SerializeField] UpgradeSO refillUpgrade;
     [Space]
     [SerializeField] Transform visuals;
     [SerializeField] float rotationSpeed;
@@ -32,7 +33,7 @@ public class FuelCan : Loot
         base.Collect();
 
         collected = true;
-        FuelController.Instance.Refill(refillAmount);
+        FuelController.Instance.Refill(refillAmount * (1 + refillUpgrade.Value));
 
         StartCoroutine(PlayCollectAnimation());
     }
