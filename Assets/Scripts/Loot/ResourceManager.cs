@@ -1,35 +1,35 @@
+using System;
 using TMPro;
 using UnityEngine;
 
 public class ResourceManager : Singleton<ResourceManager>
 {
-    [SerializeField] int resources;
-    [SerializeField] TMP_Text resourceText;
+    [SerializeField] int startingResources;
+
+    public int Resources => DataManager.Instance.Data.scrap;
+
+    public event Action OnResourceChange;
 
     void Start()
     {
-        UpdateVisuals();
+        if (DataManager.Instance.Data.scrap <= 0)
+            DataManager.Instance.Data.scrap = startingResources;
     }
 
     public void AddResources(int amount)
     {
-        resources += amount;
-        UpdateVisuals();
+        DataManager.Instance.Data.scrap += amount;
+        OnResourceChange?.Invoke();
     }
 
     public void RemoveResources(int amount)
     {
-        resources -= amount;
-        UpdateVisuals();
+        DataManager.Instance.Data.scrap -= amount;
+        OnResourceChange?.Invoke();
     }
 
     public bool HasEnoughResources(int amount)
     {
-        return resources >= amount;
-    }
-
-    void UpdateVisuals()
-    {
-        resourceText.text = resources.ToString();
+        return DataManager.Instance.Data.scrap >= amount;
     }
 }

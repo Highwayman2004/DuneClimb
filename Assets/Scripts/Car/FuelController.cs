@@ -17,7 +17,7 @@ public class FuelController : Singleton<FuelController>
 
     public bool HasFuel => fuel > 0;
 
-    void Awake()
+    void Start()
     {
         maxFuel *= (1 + maxFuelUpgrade.Value);
 

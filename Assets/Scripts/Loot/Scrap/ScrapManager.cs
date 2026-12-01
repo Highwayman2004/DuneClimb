@@ -24,6 +24,7 @@ public class ScrapManager : Singleton<ScrapManager>
     public void AddValue(int amount)
     {
         totalValue += amount;
+        ResourceManager.Instance.AddResources(amount);
         UpdateVisuals();
     }
 

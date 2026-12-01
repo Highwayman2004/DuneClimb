@@ -5,27 +5,28 @@ public class UpgradeManager : Singleton<UpgradeManager>
 {
     [SerializeField] UpgradeSO[] upgradeList;
 
-    Dictionary<string, int> upgradeAmount = new();
     Dictionary<string, UpgradeSO> upgrades = new();
 
 
-    void Awake()
+    void Start()
     {
         foreach(var upgrade in upgradeList)
         {
-            upgradeAmount.Add(upgrade.Key, upgrade.StartingLevel);
+            if(!DataManager.Instance.Data.upgradeLevels.ContainsKey(upgrade.Key))
+                DataManager.Instance.Data.upgradeLevels.Add(upgrade.Key, upgrade.StartingLevel);
+
             upgrades.Add(upgrade.Key, upgrade);
         }
     }
 
     public int GetUpgradeLevel(string key)
     {
-        return upgradeAmount[key];
+        return DataManager.Instance.Data.upgradeLevels[key];
     }
 
     public void Upgrade(string key)
     {
-        upgradeAmount[key]++;
+        DataManager.Instance.Data.upgradeLevels[key] += 1;
     }
 
     public List<UpgradeSO> GetUpgradeList()
