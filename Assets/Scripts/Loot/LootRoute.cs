@@ -179,7 +179,7 @@ public static class LootRoute
     {
         if (data.starterScrapCount <= 0) yield break;
 
-        int cx0 = axis.Index(start.x), cy0 = axis.Index(start.y);
+        /*int cx0 = axis.Index(start.x), cy0 = axis.Index(start.y);
         float best = float.MaxValue;
         Vector2 target = default;
         bool found = false;
@@ -195,7 +195,12 @@ public static class LootRoute
         if (!found) yield break;
 
         Vector2 dir = (target - start).normalized;
-        float distToNode = Mathf.Sqrt(best);
+        float distToNode = Mathf.Sqrt(best);*/
+
+        if (!TryNearestNode(start, seed, data, axis, out Vector2 target)) yield break;
+
+        Vector2 dir = (target - start).normalized;
+        float distToNode = (target - start).magnitude;
 
         for (int k = 0; k < data.starterScrapCount; k++)
         {
@@ -215,5 +220,38 @@ public static class LootRoute
                 variant = rng.Next()
             };
         }
+    }
+
+
+    static bool TryNearestNode(Vector2 p, int seed, LootData data, Axis axis, out Vector2 nearest)
+    {
+        nearest = default;
+        int cx0 = axis.Index(p.x), cy0 = axis.Index(p.y);
+        float best = float.MaxValue;
+        bool found = false;
+
+        for (int cy = cy0 - 3; cy <= cy0 + 3; cy++)
+            for (int cx = cx0 - 3; cx <= cx0 + 3; cx++)
+            {
+                if (!NodeHasFuel(seed, cx, cy, data.nodeFuelChance)) continue;
+                Vector2 n = NodePos(seed, cx, cy, axis);
+                float d = (n - p).sqrMagnitude;
+                if (d < best) { best = d; nearest = n; found = true; }
+            }
+        return found;
+    }
+
+
+    public static bool TryGetStarterDirection(Vector2 startChunkUnits, int seed, LootData data,
+    int chunkSize, out Vector2 direction)
+    {
+        direction = default;
+        if (data == null) return false;
+
+        Axis axis = new Axis(data, chunkSize);
+        if (!TryNearestNode(startChunkUnits, seed, data, axis, out Vector2 node)) return false;
+
+        direction = (node - startChunkUnits).normalized;
+        return true;
     }
 }
