@@ -85,13 +85,15 @@ public class CarSpawner : MonoBehaviour
         }
 
         lootTimer += Time.fixedDeltaTime;
-        if (HasLoot() || lootTimer >= lootWait)
+        if (HasScrap() || lootTimer >= lootWait)
             Release();
     }
 
 
-    bool HasLoot() =>
-        LootManager.Instance != null && LootManager.Instance.GetLoot(_ => true).Count > 0;
+    /*bool HasLoot() =>
+        LootManager.Instance != null && LootManager.Instance.GetLoot(_ => true).Count > 0;*/
+    bool HasScrap() =>
+    LootManager.Instance != null && LootManager.Instance.GetLoot(l => l is Scrap).Count > 0;
 
 
     Quaternion ChooseRotation()
@@ -100,7 +102,7 @@ public class CarSpawner : MonoBehaviour
         float best = float.MaxValue;
         if (LootManager.Instance != null)
         {
-            foreach (Loot l in LootManager.Instance.GetLoot(_ => true))
+            foreach (Loot l in LootManager.Instance.GetLoot(l => l is Scrap))
             {
                 Vector3 d = l.transform.position - groundPoint;
                 d.y = 0f;
@@ -111,10 +113,21 @@ public class CarSpawner : MonoBehaviour
         if (nearest != null)
             return FaceTowards(nearest.transform.position - groundPoint);
 
-        LootData lootData = spawningData != null ? spawningData.lootData : null;
+        /*LootData lootData = spawningData != null ? spawningData.lootData : null;
         if (LootRoute.TryGetStarterDirection(mapGenerator.terrainData.startPosition,
                 mapGenerator.noiseData.seed, lootData, MapGenerator.mapChunkSize - 1, out Vector2 dir))
-            return FaceTowards(new Vector3(dir.x, 0f, dir.y));
+            return FaceTowards(new Vector3(dir.x, 0f, dir.y));*/
+        LootData lootData = spawningData != null ? spawningData.lootData : null;
+        if (lootData != null)
+        {
+            TerrainData td = mapGenerator.terrainData;
+            int seed = mapGenerator.noiseData.seed;
+            float firstDist = Mathf.Max(lootData.starterDistance, lootData.startClearRadius + 3f) / td.uniformScale;
+
+            if (LootRoute.TryGetRouteDirection(td.startPosition, td.GetGoalPosition(seed), seed, lootData,
+                    firstDist, out Vector2 dir))
+                return FaceTowards(new Vector3(dir.x, 0f, dir.y));
+        }
 
         return Quaternion.Euler(0f, fallbackYaw, 0f);
     }

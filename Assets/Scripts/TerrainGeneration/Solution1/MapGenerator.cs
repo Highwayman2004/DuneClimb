@@ -96,14 +96,6 @@ public class MapGenerator : MonoBehaviour
 
     void Update()
     {
-        /*if(mapDataThreadInfoQueue.Count > 0)
-        {
-            for(int i = 0; i < mapDataThreadInfoQueue.Count; i++ )
-            {
-                MapThreadInfo<MapData> threadInfo = mapDataThreadInfoQueue.Dequeue();
-                threadInfo.callback(threadInfo.parameter);
-            }
-        }*/
         lock (mapDataThreadInfoQueue)
         {
             while (mapDataThreadInfoQueue.Count > 0)
@@ -112,14 +104,7 @@ public class MapGenerator : MonoBehaviour
                 threadInfo.callback(threadInfo.parameter);
             }
         }
-        /*if (meshDataThreadInfoQueue.Count > 0)
-        {
-            for (int i = 0; i < meshDataThreadInfoQueue.Count; i++)
-            {
-                MapThreadInfo<MeshData> threadInfo = meshDataThreadInfoQueue.Dequeue();
-                threadInfo.callback(threadInfo.parameter);
-            }
-        }*/
+
         lock (meshDataThreadInfoQueue)
         {
             while (meshDataThreadInfoQueue.Count > 0)
@@ -154,7 +139,7 @@ public class MapGenerator : MonoBehaviour
     {
         if (noiseData.normalizeMode != Noise.NormalizeMode.Global) return;
 
-        float outer = terrainData.startFlatRadius + terrainData.startBlendWidth;
+        /*float outer = terrainData.startFlatRadius + terrainData.startBlendWidth;
         int size = map.GetLength(0);
         int half = (size - 1) / 2;
         Vector2 start = terrainData.startPosition;
@@ -174,6 +159,37 @@ public class MapGenerator : MonoBehaviour
                 if (d >= outer) continue;
 
                 float t = Mathf.InverseLerp(terrainData.startFlatRadius, outer, d);
+                float w = 1f - Mathf.SmoothStep(0f, 1f, t);
+                map[x, y] = Mathf.Lerp(map[x, y], target, w);
+            }
+        }*/
+
+        FlattenZone(map, centre, terrainData.startPosition, terrainData.startFlatRadius, terrainData.startBlendWidth);
+        FlattenZone(map, centre, terrainData.GetGoalPosition(noiseData.seed),terrainData.goalFlatRadius, terrainData.goalBlendWidth);
+    }
+
+
+    void FlattenZone(float[,] map, Vector2 centre, Vector2 zonePos, float flatRadius, float blendWidth)
+    {
+        float outer = flatRadius + blendWidth;
+        int size = map.GetLength(0);
+        int half = (size - 1) / 2;
+
+        float reach = half + 1 + outer;
+        if (Mathf.Abs(zonePos.x - centre.x) > reach || Mathf.Abs(zonePos.y - centre.y) > reach) return;
+
+        float target = Noise.SampleGlobal(zonePos.x, zonePos.y, noiseData.seed, noiseData.noiseScale, noiseData.octaves, noiseData.persistance, noiseData.lacunarity, noiseData.offset);
+
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float wx = centre.x + (x - half);
+                float wz = centre.y + (half - y);
+                float d = Vector2.Distance(new Vector2(wx, wz), zonePos);
+                if (d >= outer) continue;
+
+                float t = Mathf.InverseLerp(flatRadius, outer, d);
                 float w = 1f - Mathf.SmoothStep(0f, 1f, t);
                 map[x, y] = Mathf.Lerp(map[x, y], target, w);
             }

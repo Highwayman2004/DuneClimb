@@ -41,11 +41,29 @@ public class Phone : MonoBehaviour
             UpdateDirection(l.transform.position);
             UpdateDistance(distance);
         }
-        else if (LootRoute.TryGetNearestFuelNode(carXZ, noiseData.seed, spawningData.lootData,
+        /*else if (LootRoute.TryGetNearestFuelNode(carXZ, noiseData.seed, spawningData.lootData,
              MapGenerator.mapChunkSize - 1, terrainData.uniformScale, out Vector2 target))
         {
             UpdateDirection(new Vector3(target.x, 0, target.y));
             UpdateDistance(Vector2.Distance(carXZ, target));
+        }*/
+        else
+        {
+            int seed = noiseData.seed;
+            Vector2 goal = terrainData.GetGoalPosition(seed);
+
+            if (LootRoute.TryGetNearestFuelNode(carXZ, seed, spawningData.lootData, terrainData.startPosition,
+                    goal, terrainData.goalClearRadius, terrainData.uniformScale, out Vector2 target))
+            {
+                UpdateDirection(new Vector3(target.x, 0, target.y));
+                UpdateDistance(Vector2.Distance(carXZ, target));
+            }
+            else
+            {
+                Vector2 g = goal * terrainData.uniformScale;
+                UpdateDirection(new Vector3(g.x, 0, g.y));
+                UpdateDistance(Vector2.Distance(carXZ, g));
+            }
         }
 
         if (useKeyboard && Keyboard.current.qKey.wasPressedThisFrame)

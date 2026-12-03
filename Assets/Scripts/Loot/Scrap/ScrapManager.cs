@@ -15,6 +15,7 @@ public class ScrapManager : Singleton<ScrapManager>
     int visualValue;
 
     public Transform ScrapHolder => scrapHolder;
+    public int TotalValue => totalValue;
 
     void Start()
     {

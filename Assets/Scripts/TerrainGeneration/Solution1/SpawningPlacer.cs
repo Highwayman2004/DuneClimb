@@ -65,6 +65,15 @@ public static class SpawningPlacer
         }
 
 
+        Vector2 goalWorld = terrain.GetGoalPosition(worldSeed);
+        Vector2 goalLocal = goalWorld - coord * chunkSize;
+        {
+            float goalReach = half + terrain.goalClearRadius;
+            if (Mathf.Abs(goalLocal.x) < goalReach && Mathf.Abs(goalLocal.y) < goalReach)
+                solids.Add(new Vector3(goalLocal.x, goalLocal.y, terrain.goalClearRadius));
+        }
+
+
         for (int r = 0; r < spawningData.rules.Length; r++)
             if (spawningData.rules[r].mode == SpawnMode.Landmark)
                 GenerateLandmark(spawningData.rules[r], r);
@@ -74,6 +83,7 @@ public static class SpawningPlacer
                 GenerateScatter(spawningData.rules[r], r);
 
         if (hasStartSolid) solids.Remove(startSolid);
+        GenerateGoal(spawningData.lootData);
         GenerateLoot(spawningData.lootData);
 
         return result;
@@ -336,8 +346,10 @@ public static class SpawningPlacer
 
 
             float starterDist = Mathf.Max(loot.starterDistance, loot.startClearRadius + 3f) / terrain.uniformScale;
+            /*var points = new List<LootRoute.RoutePoint>(
+                LootRoute.PointsInChunk(coord, chunkSize, worldSeed, loot, terrain.startPosition, starterDist));*/
             var points = new List<LootRoute.RoutePoint>(
-                LootRoute.PointsInChunk(coord, chunkSize, worldSeed, loot, terrain.startPosition, starterDist));
+                LootRoute.PointsInChunk(coord, chunkSize, worldSeed, loot, terrain.startPosition, goalWorld, starterDist, terrain.goalClearRadius));
 
 
             for (int pass = 0; pass < 2; pass++)
@@ -380,6 +392,28 @@ public static class SpawningPlacer
                     }
                 }
             }
+        }
+
+
+        void GenerateGoal(LootData loot)
+        {
+            if (loot == null || loot.goalPrefab == null) return;
+
+            float h = chunkSize * 0.5f;
+            if (goalLocal.x < -h || goalLocal.x >= h || goalLocal.y < -h || goalLocal.y >= h) return;
+
+
+            Vector2 toStart = terrain.startPosition - goalWorld;
+            float yaw = Mathf.Atan2(toStart.x, toStart.y) * Mathf.Rad2Deg;
+
+            result.Add(new Placement
+            {
+                prefab = loot.goalPrefab,
+                localPosition = new Vector3(goalLocal.x, SurfaceHeight(goalLocal.x, goalLocal.y), goalLocal.y),
+                localRotation = Quaternion.Euler(0f, yaw, 0f),
+                scale = 1f / terrain.uniformScale,
+                category = SpawnCategory.Landmark
+            });
         }
 
 

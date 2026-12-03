@@ -16,20 +16,21 @@ MonoBehaviour:
   - {fileID: 7207085194776499999, guid: b758f01e49db9e74db63db34f8504375, type: 3}
   fuelPrefabs:
   - {fileID: 7207085194776499999, guid: 88636f62194bae44193e526fd6b88b71, type: 3}
-  cellSizeInChunks: 0.7
-  edgeChance: 1
-  nodeFuelChance: 1
-  pathWobble: 40
+  goalPrefab: {fileID: 2218166174599444215, guid: d3f22b714d920c04e958add6ef54f745, type: 3}
+  routeAmplitude: 60
+  routeWavelength: 200
+  routeRamp: 120
   spacing: 14
   sideJitter: 4
   alongJitter: 0.3
-  cellGrowth: 0.5
-  maxCellSizeInChunks: 6
+  firstFuelDistance: 40
+  fuelGapStart: 80
+  fuelGapGrowth: 10
+  fuelGapMax: 200
   lootRadius: 1.5
   maxSlope: 35
   heightOffset: 1.32
   scrapHeightOffset: 0.1
   fuelHeightOffset: 0.3
   startClearRadius: 17
-  starterScrapCount: 4
   starterDistance: 25
