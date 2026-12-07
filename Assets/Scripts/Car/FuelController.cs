@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class FuelController : Singleton<FuelController>
@@ -15,6 +16,8 @@ public class FuelController : Singleton<FuelController>
     float fuel;
     Quaternion initialNeedleRotation;
 
+    bool stopped = false;
+
     public bool HasFuel => fuel > 0;
 
     void Start()
@@ -28,6 +31,9 @@ public class FuelController : Singleton<FuelController>
 
     public void UseFuel(float speed)
     {
+        if (stopped)
+            return;
+
         fuel -= Mathf.Lerp(
             minFuelUse,
             maxFuelUse,
@@ -35,6 +41,18 @@ public class FuelController : Singleton<FuelController>
         ) * Time.deltaTime;
 
         UpdateVisuals();
+
+        if(fuel <= 0)
+        {
+            stopped = true;
+            StartCoroutine(FinishRun());
+        }
+    }
+
+    IEnumerator FinishRun()
+    {
+        yield return new WaitForSeconds(2f);
+        SceneLoader.Instance.LoadScene();
     }
 
     public void Refill(float amount)

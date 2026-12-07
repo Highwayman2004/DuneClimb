@@ -38,6 +38,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Colors: 0.015
+    - _Darkness: 0
     - _Intensity: 1
     - _Saturation: 1.25
     m_Colors: []

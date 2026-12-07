@@ -3,33 +3,123 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class SceneLoader : Singleton<SceneLoader>
 {
-    AsyncOperation operation;
+    enum SceneType
+    {
+        Garage,
+        Main
+    }
+
+    [SerializeField] Image background;
+    [SerializeField] float loadTime;
+    AsyncOperation garageOperation;
+    AsyncOperation mainOperation;
+
+    SceneType currentType = SceneType.Garage;
+    bool loading = false;
+
+    void Start()
+    {
+        LoadSceneAsync(SceneType.Garage);
+        SceneManager.activeSceneChanged += OnSceneChange;
+    }
+
+    void OnSceneChange(Scene scene1, Scene scene2)
+    {
+        if(loading)
+            StartCoroutine(FinishLoadingAnimation());
+    }
+
+    IEnumerator FinishLoadingAnimation()
+    {
+        float time = 0;
+        while (time < loadTime)
+        {
+            time += Time.deltaTime;
+            background.color = new(0, 0, 0, 1 - time / loadTime);
+            yield return null;
+        }
+
+        loading = false;
+        background.color = new(0, 0, 0, 0);
+    }
 
     void Update()
     {
-        if (Keyboard.current.oKey.wasPressedThisFrame)
-            LoadScene("Garage");
-        else if(Keyboard.current.pKey.wasPressedThisFrame)
-            LoadScene("TerrainGenTest");
+        if (Keyboard.current.pKey.wasPressedThisFrame)
+            LoadScene();
     }
 
-    public void LoadScene(string sceneName)
+    public void LoadScene()
     {
-        SceneManager.LoadScene(sceneName);
+        if (loading)
+            return;
+
+        loading = true;
+        StartCoroutine(PlayLoadSceneSequence());
     }
 
-    public void LoadSceneAsync(string sceneName)
+    void LoadSceneAsync(SceneType type)
     {
-        operation = SceneManager.LoadSceneAsync(sceneName);
-        operation.allowSceneActivation = false;
+        if(type == SceneType.Main)
+        {
+            garageOperation = SceneManager.LoadSceneAsync(GetSceneName(SceneType.Garage));
+            garageOperation.allowSceneActivation = false;
+        }
+        else
+        {
+            mainOperation = SceneManager.LoadSceneAsync(GetSceneName(SceneType.Main));
+            mainOperation.allowSceneActivation = false;
+        }
     }
 
-    public void ActivateLoadedScene()
+    IEnumerator PlayLoadSceneSequence()
     {
-        operation.allowSceneActivation = true;
+        float time = 0;
+        while(time < loadTime)
+        {
+            time += Time.deltaTime;
+            background.color = new(0, 0, 0, time / loadTime);
+            yield return null;
+        }
+
+        background.color = new(0, 0, 0, 1);
+        currentType = GetNextScene(currentType);
+        GetOperation(currentType).allowSceneActivation = true;
+        LoadSceneAsync(currentType);
+    }
+
+    string GetSceneName(SceneType type)
+    {
+        return type switch
+        {
+            SceneType.Garage => "Garage",
+            SceneType.Main => "TerrainGenTest",
+            _ => ""
+        };
+    }
+
+    SceneType GetNextScene(SceneType type)
+    {
+        return type switch
+        {
+            SceneType.Garage => SceneType.Main,
+            SceneType.Main => SceneType.Garage,
+            _ => SceneType.Main
+        };
+    }
+
+    AsyncOperation GetOperation(SceneType type)
+    {
+        return type switch
+        {
+            SceneType.Main => mainOperation,
+            SceneType.Garage => garageOperation,
+            _ => null
+        };
     }
 
     public void ExitGame()
