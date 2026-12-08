@@ -50,6 +50,17 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e586a139f4ceab64ea5c1fc378643b92, type: 2}
   - {fileID: 11400000, guid: c981803b779a8b343a953d214eae0661, type: 2}
   - {fileID: 11400000, guid: 58126fc3c4c8d09429f15c46d7b80b38, type: 2}
+  - {fileID: 11400000, guid: 9927df5f1ba2db544a47e5649296297b, type: 2}
+  - {fileID: 11400000, guid: 870d3919683d7b241af025efd056d164, type: 2}
+  - {fileID: 11400000, guid: ce1e9689448dd9b4ea5adb1112f4023f, type: 2}
+  - {fileID: 11400000, guid: 5748cfa4a2edf6c43a5fe3c6e4245398, type: 2}
+  - {fileID: 11400000, guid: 8861373c779dcc74c82a705ecf5449e5, type: 2}
+  - {fileID: 11400000, guid: 127b01dc028a71842bbca502cf13d41d, type: 2}
+  - {fileID: 11400000, guid: f1144ca506fa43b439eb3623042e3552, type: 2}
+  - {fileID: 11400000, guid: 337ee9f6882eac54aae8bd6f86d18d8a, type: 2}
+  - {fileID: 11400000, guid: 20cf7e415c5bc8c43bf3b04e33c46cdc, type: 2}
+  - {fileID: 11400000, guid: ec8a4926d5eb3414ebc2888598a880d3, type: 2}
+  - {fileID: 11400000, guid: 346f9796e1bbdbb419b6d7ca02a14018, type: 2}
   setGroup: {fileID: 0}
   audioSourcePrefab: {fileID: 3679563826965229630, guid: 3ddeab75df1813144b67ee86a24e60bb, type: 3}
 --- !u!114 &4073305624074625696

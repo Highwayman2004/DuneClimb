@@ -33,7 +33,7 @@ public class AudioManager : MonoBehaviour
         }
 
         foreach (Sound sound in sounds)
-            sound.lastTimePlayed = 0;
+            sound.lastTimePlayed = float.NegativeInfinity;
     }
 
     public static AudioSource PlaySound(string soundName, bool isLooping = false)
@@ -100,7 +100,10 @@ public class AudioManager : MonoBehaviour
 
         if (!isLoop)
         {
-            Destroy(audioSource.gameObject, audioSource.clip.length);
+            Destroy(
+                audioSource.gameObject,
+                delay + audioSource.clip.length / Mathf.Max(0.01f, Mathf.Abs(audioSource.pitch))
+            );
         }
 
         return audioSource;

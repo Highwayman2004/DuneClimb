@@ -27,6 +27,8 @@ public class UpgradeManager : Singleton<UpgradeManager>
     public void Upgrade(string key)
     {
         DataManager.Instance.Data.upgradeLevels[key] += 1;
+
+        AudioManager.PlaySound("upgrade");
     }
 
     public List<UpgradeSO> GetUpgradeList()

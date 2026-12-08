@@ -14,6 +14,8 @@ public class GearLever : MonoBehaviour
     [SerializeField] float keyboardMoveSpeed;
     [SerializeField] Transform keyboardPosition;
 
+    private float previousGear = 0f;
+
     Transform activeHandTrackerAnchor;
     float handStartingPos;
     float totalCalculatedPos;
@@ -66,6 +68,17 @@ public class GearLever : MonoBehaviour
 
         if (activeHandTrackerAnchor != null)
             ProcessLevelPositionTracking();
+
+        float currentGear = GetNormalizedSpeedValue();
+
+        if (currentGear != previousGear)
+        {
+            AudioManager.PlaySoundOnObject(
+                "gear_shift", transform
+            );
+
+            previousGear = currentGear;
+        }
     }
 
     void ProcessLevelPositionTracking()

@@ -33,6 +33,7 @@ public class FuelCan : Loot
         base.Collect();
 
         collected = true;
+        AudioManager.PlaySound("fuel_pickup");
         FuelController.Instance.Refill(refillAmount * (1 + refillUpgrade.Value));
 
         StartCoroutine(PlayCollectAnimation());

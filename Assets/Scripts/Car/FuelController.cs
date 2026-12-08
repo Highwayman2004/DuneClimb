@@ -13,6 +13,12 @@ public class FuelController : Singleton<FuelController>
     [SerializeField] float fullFuelAngle = -45f;
     [SerializeField] float emptyFuelAngle = -135f;
 
+    [Header("Low Fuel Warning")]
+    [SerializeField] float lowFuelThreshold = 0.15f;
+    [SerializeField] float fuelWarningInterval = 5f;
+
+    private float nextFuelWarningTime;
+
     float fuel;
     Quaternion initialNeedleRotation;
 
@@ -47,10 +53,14 @@ public class FuelController : Singleton<FuelController>
             stopped = true;
             StartCoroutine(FinishRun());
         }
+
+        UpdateFuelWarning();
     }
 
     IEnumerator FinishRun()
     {
+        AudioManager.PlaySound("fuel_empty");
+
         yield return new WaitForSeconds(2f);
         SceneLoader.Instance.LoadScene();
     }
@@ -74,5 +84,27 @@ public class FuelController : Singleton<FuelController>
         );
 
         Needle.localRotation = Quaternion.Euler(0, 0, angle);
+    }
+
+    void UpdateFuelWarning()
+    {
+        if (fuel <= 0 || maxFuel <= 0)
+            return;
+
+        float fuelPercent = fuel / maxFuel;
+
+        if (fuelPercent > lowFuelThreshold)
+        {
+            nextFuelWarningTime = 0f;
+            return;
+        }
+
+        if (Time.time >= nextFuelWarningTime)
+        {
+            AudioManager.PlaySound("fuel_warning");
+
+            nextFuelWarningTime =
+                Time.time + fuelWarningInterval;
+        }
     }
 }

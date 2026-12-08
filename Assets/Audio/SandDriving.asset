@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85dbd72e9723e554ea75afc920d4c5cc, type: 3}
+  m_Name: SandDriving
+  m_EditorClassIdentifier: Assembly-CSharp::Sound
+  soundName: sand_driving
+  soundClips:
+  - {fileID: 8300000, guid: 23bf7d495ebb3e74fb5f8dd18415b11a, type: 3}
+  minPitch: 1
+  maxPitch: 1
+  volume: 0.3
+  cooldown: 0
+  delay: 0
+  lastTimePlayed: 0

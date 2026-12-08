@@ -101,6 +101,9 @@ public class Magnet : MonoBehaviour
     void Activate()
     {
         usesLeft--;
+
+        AudioManager.PlaySoundOnObject("magnet_activate", transform);
+
         LootManager.Instance.CollectNearby(transform.position, collectDistance);
     }
 }
