@@ -15,7 +15,7 @@ MonoBehaviour:
   key: fuel_recovery
   upgradeName: FUEL RECOVERY
   icon: {fileID: 21300000, guid: 54f54594aa39b5f489760cebdb960d9b, type: 3}
-  startingLevel: 3
+  startingLevel: 0
   upgradeCost: 050000001400000032000000i
   upgradeValues:
   - 0.25

@@ -17,7 +17,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: f6643c2f9ea1c3141924af71df8afb86, type: 3}
   minPitch: 1.6
   maxPitch: 1.8
-  volume: 0.5
+  volume: 0.7
   cooldown: 0.05
   delay: 0
-  lastTimePlayed: 89.860756
+  lastTimePlayed: 190.73332

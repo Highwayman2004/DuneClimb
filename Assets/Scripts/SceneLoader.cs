@@ -13,7 +13,7 @@ public class SceneLoader : Singleton<SceneLoader>
         Main
     }
 
-    [SerializeField] Image background;
+    [SerializeField] Material screenMaterial;
     [SerializeField] float loadTime;
     AsyncOperation garageOperation;
     AsyncOperation mainOperation;
@@ -39,12 +39,12 @@ public class SceneLoader : Singleton<SceneLoader>
         while (time < loadTime)
         {
             time += Time.deltaTime;
-            background.color = new(0, 0, 0, 1 - time / loadTime);
+            screenMaterial.SetFloat("_Darkness", 1 - time / loadTime);
             yield return null;
         }
 
         loading = false;
-        background.color = new(0, 0, 0, 0);
+        screenMaterial.SetFloat("_Darkness", 0);
     }
 
     void Update()
@@ -82,11 +82,11 @@ public class SceneLoader : Singleton<SceneLoader>
         while(time < loadTime)
         {
             time += Time.deltaTime;
-            background.color = new(0, 0, 0, time / loadTime);
+            screenMaterial.SetFloat("_Darkness", time / loadTime);
             yield return null;
         }
 
-        background.color = new(0, 0, 0, 1);
+        screenMaterial.SetFloat("_Darkness", 1);
         currentType = GetNextScene(currentType);
         GetOperation(currentType).allowSceneActivation = true;
         LoadSceneAsync(currentType);

@@ -15,7 +15,7 @@ MonoBehaviour:
   key: phone
   upgradeName: PHONE
   icon: {fileID: 21300000, guid: 54f54594aa39b5f489760cebdb960d9b, type: 3}
-  startingLevel: 2
+  startingLevel: 0
   upgradeCost: 050000000a0000001e000000i
   upgradeValues:
   - 0.25

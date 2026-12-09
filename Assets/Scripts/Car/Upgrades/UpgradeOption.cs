@@ -2,8 +2,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.EventSystems;
+using System.Collections;
 
-public class UpgradeOption : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
+public class UpgradeOption : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] GameObject selectMarker;
     [SerializeField] Image icon;
@@ -11,8 +12,13 @@ public class UpgradeOption : MonoBehaviour, IPointerClickHandler, IPointerEnterH
     [SerializeField] TMP_Text descriptionText;
     [SerializeField] TMP_Text costText;
     [SerializeField] TMP_Text levelText;
+    [SerializeField] GameObject clickMarker;
+    [SerializeField] float clickCooldown;
 
     UpgradeSO upgrade;
+    Coroutine clickCoroutine = null;
+
+    float lastClick = 0;
 
     public void SetUpgrade(UpgradeSO upgrade)
     {
@@ -24,6 +30,16 @@ public class UpgradeOption : MonoBehaviour, IPointerClickHandler, IPointerEnterH
 
     public void OnPointerClick(PointerEventData data)
     {
+
+    }
+
+    public void OnPointerEnter(PointerEventData data)
+    {
+        selectMarker.SetActive(true);
+
+        if (Time.time - lastClick < clickCooldown)
+            return;
+
         if (upgrade.FullyUpgraded)
             return;
 
@@ -33,11 +49,20 @@ public class UpgradeOption : MonoBehaviour, IPointerClickHandler, IPointerEnterH
         ResourceManager.Instance.RemoveResources(upgrade.CurrentCost);
         UpgradeManager.Instance.Upgrade(upgrade.Key);
         UpdateVisuals();
+
+        lastClick = Time.time;
+
+        if (clickCoroutine != null)
+            StopCoroutine(clickCoroutine);
+
+        clickCoroutine = StartCoroutine(ClickAnimation());
     }
 
-    public void OnPointerEnter(PointerEventData data)
+    IEnumerator ClickAnimation()
     {
-        selectMarker.SetActive(true);
+        clickMarker.SetActive(true);
+        yield return new WaitForSeconds(0.35f);
+        clickMarker.SetActive(false);
     }
 
     public void OnPointerExit(PointerEventData data)
