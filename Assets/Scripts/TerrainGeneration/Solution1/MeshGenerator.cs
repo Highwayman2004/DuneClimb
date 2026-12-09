@@ -8,16 +8,12 @@ public static class MeshGenerator
     public static MeshData GenerateTerrainMesh(float[,] heightMap, 
         float heightMultiplier, AnimationCurve _heightCurve, int levelOfDetail)
     {
-        //int meshSimplificationIncrement = (levelOfDetail == 0) ? 1 : levelOfDetail = 2;
         int meshSimplificationIncrement = (levelOfDetail == 0) ? 1 : levelOfDetail * 2;
 
         AnimationCurve heightCurve = new AnimationCurve(_heightCurve.keys);
         int borderedSize = heightMap.GetLength(0);
         int meshSize = borderedSize - 2 * meshSimplificationIncrement;
         int meshSizeUnsimplified = borderedSize - 2;
-
-        /*float topLeftX = (meshSize - 1) / -2f;
-        float topLeftZ = (meshSize - 1) / 2f;*/
 
         float topLeftX = (meshSizeUnsimplified - 1) / -2f;
         float topLeftZ = (meshSizeUnsimplified - 1) / 2f;
@@ -165,9 +161,6 @@ public class MeshData
         for (int i = 0; i < borderTriangleCount; i++)
         {
             int normalTriangleIndex = i * 3;
-            /*int vertexIndexA = triangles[normalTriangleIndex];
-            int vertexIndexB = triangles[normalTriangleIndex + 1];
-            int vertexIndexC = triangles[normalTriangleIndex + 2];*/
 
             int vertexIndexA = borderTriangles[normalTriangleIndex];
             int vertexIndexB = borderTriangles[normalTriangleIndex + 1];

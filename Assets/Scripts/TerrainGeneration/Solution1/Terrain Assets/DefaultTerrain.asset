@@ -52,7 +52,7 @@ MonoBehaviour:
   startFlatRadius: 2
   startBlendWidth: 40
   startClearRadius: 50
-  goalDistance: 500
+  goalDistance: 4000
   randomGoalDirection: 1
   goalAngle: 0
   goalFlatRadius: 20

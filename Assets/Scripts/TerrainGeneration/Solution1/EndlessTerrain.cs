@@ -40,11 +40,8 @@ public class EndlessTerrain : MonoBehaviour
         maxViewDist = detailLevels[detailLevels.Length - 1].visibleDistanceThreshold;
         float s = mapGenerator.terrainData.uniformScale;
         lootSpawnDist = Mathf.Min(lootSpawnDistance / s, maxViewDist);
-        //lootDespawnDist = Mathf.Min(lootDespawnDistance, lootDespawnDistance + 10f);
         lootDespawnDist = Mathf.Min(Mathf.Max(lootDespawnDistance, lootSpawnDistance + 10f) / s, maxViewDist);
-        //sqrLootSpawnDist = lootSpawnDist * lootDespawnDist;
         sqrLootSpawnDist = Mathf.Pow(lootSpawnDist, 2);
-        //sqrLootSpawnDist = Mathf.Pow(lootSpawnDist, lootSpawnDist);
         chunkSize = MapGenerator.mapChunkSize - 1;
         chunksVisibleInViewDistance = Mathf.RoundToInt(maxViewDist / chunkSize);
 
@@ -99,21 +96,6 @@ public class EndlessTerrain : MonoBehaviour
             {
                 Vector2 viewedChunkCoord = new Vector2(currentChunkCoordX + xOffset, currentChunkCoordY + yOffset);
 
-                /*if(!alreadyUpdatedChunkCoords.Contains(viewedChunkCoord))
-                {
-                    if (terrainChunkDictionary.ContainsKey(viewedChunkCoord))
-                    {
-                        terrainChunkDictionary[viewedChunkCoord].UpdateTerrainChunk();
-                        if (terrainChunkDictionary[viewedChunkCoord].IsVisible())
-                        {
-                            visibleTerrainChunks.Add(terrainChunkDictionary[viewedChunkCoord]);
-                        }
-                    }
-                    else
-                    {
-                        terrainChunkDictionary.Add(viewedChunkCoord, new TerrainChunk(viewedChunkCoord, chunkSize, detailLevels, colliderLODIndex, transform, material));
-                    }
-                }*/
                 if (alreadyUpdatedChunkCoords.Contains(viewedChunkCoord)) continue;
 
                 if (terrainChunkDictionary.TryGetValue(viewedChunkCoord, out TerrainChunk chunk))
@@ -295,28 +277,6 @@ public class EndlessTerrain : MonoBehaviour
             }
         }
 
-
-        /*void Sync(List<GameObject> list, bool want, bool ignoreLOD)
-        {
-            if (want && list.Count == 0)
-            {
-                foreach (var p in placements)
-                {
-                    if (p.ignoreLOD != ignoreLOD) continue;
-                    GameObject go = Object.Instantiate(p.prefab, meshObject.transform);
-                    go.transform.localPosition = p.localPosition;
-                    go.transform.localRotation = p.localRotation;
-                    go.transform.localScale = Vector3.one * p.scale;
-                    list.Add(go);
-                }
-            }
-            else if (!want && list.Count > 0)
-            {
-                foreach (var go in list) Object.Destroy(go);
-                list.Clear();
-            }
-        }*/
-
         void Sync(SpawnCategory category, bool want)
         {
             int i = (int)category;
@@ -328,14 +288,11 @@ public class EndlessTerrain : MonoBehaviour
                 foreach (var p in placements)
                 {
                     if (p.category != category) continue;
-                    /*if (category == SpawnCategory.Loot && LootManager.Instance != null
-                        && LootManager.Instance.IsCollected(p.lootId)) continue;*/
 
                     GameObject go = Object.Instantiate(p.prefab, meshObject.transform);
                     go.transform.localPosition = p.localPosition;
                     go.transform.localRotation = p.localRotation;
                     go.transform.localScale = Vector3.one * p.scale;
-                    //if (category == SpawnCategory.Loot && go.TryGetComponent(out Loot l)) l.spawnId = p.lootId;
                     spawned[i].Add(go);
                 }
             }
@@ -346,29 +303,17 @@ public class EndlessTerrain : MonoBehaviour
             }
         }
 
-        /*void SetSpawned(bool wantLandmarks, bool wantScatter)
-        {
-            if (placements == null) return;
-            Sync(landmarkObjs, wantLandmarks, true);
-            Sync(scatterObjs, wantScatter, false);
-        }*/
 
         void SetSpawned(bool visible, bool wantScatter)
         {
             if (placements == null) return;
             Sync(SpawnCategory.Landmark, visible);
-            //Sync(SpawnCategory.Loot, wantLandmarksAndLoot);
             Sync(SpawnCategory.Scatter, wantScatter);
             UpdateLoot(visible);
         }
 
         public void UpdateLoot(bool visible)
         {
-            /*if (lootObjs == null || lootObjs.Length == 0) return;
-
-            if (visible && lootSpawnedCount == 0 && bounds.SqrDistance(viewerPosition) > sqrLootSpawnDist)
-                return;*/
-
             if (lootObjs == null || lootObjs.Length == 0) return;
 
             bool canHaveLoot = visible && prevLODIndex >= 0 && detailLevels[prevLODIndex].lod == 0;
@@ -382,12 +327,6 @@ public class EndlessTerrain : MonoBehaviour
                 bool isUp = lootObjs[n] != null;
 
                 bool want = false;
-                /*if (visible)
-                {
-                    Vector2 worldPos = position + new Vector2(p.localPosition.x, p.localPosition.z);
-                    float d = Vector2.Distance(viewerPosition, worldPos);
-                    want = d <= (isUp ? lootDespawnDist : lootSpawnDist);
-                }*/
 
                 if (canHaveLoot)
                 {
@@ -450,7 +389,6 @@ public class EndlessTerrain : MonoBehaviour
         public LODMesh(int lod)
         {
             this.lod = lod;
-            //this.updateCallback = updateCallback;
         }
 
         void OnMeshDataReceived(MeshData meshData)
