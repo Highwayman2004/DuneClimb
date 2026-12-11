@@ -39,12 +39,19 @@ public class CarSpawner : MonoBehaviour
 
         if (!groundFound)
         {
+            /*RaycastHit[] hits = Physics.RaycastAll(startPoint + Vector3.up * 500f, Vector3.down,
+                1000f, ~0, QueryTriggerInteraction.Ignore);*/
             RaycastHit[] hits = Physics.RaycastAll(startPoint + Vector3.up * 500f, Vector3.down,
-                1000f, ~0, QueryTriggerInteraction.Ignore);
+            1000f, ~0, QueryTriggerInteraction.Ignore);
 
             foreach (RaycastHit h in hits)
             {
                 if (h.collider.name != "Terrain Chunk") continue;
+
+                Vector3 p = h.point;
+                if (Mathf.Abs(p.x - startPoint.x) > 2f || Mathf.Abs(p.z - startPoint.z) > 2f) continue;
+                if (Mathf.Abs(p.y - startPoint.y) > 2f) continue;
+
                 groundPoint = h.point;
                 groundFound = true;
                 break;
@@ -109,6 +116,7 @@ public class CarSpawner : MonoBehaviour
 
     void Release()
     {
+        if(!groundFound) return;
         car.SetPositionAndRotation(groundPoint + Vector3.up * dropHeight, ChooseRotation());
         carBody.linearVelocity = Vector3.zero;
         carBody.angularVelocity = Vector3.zero;
