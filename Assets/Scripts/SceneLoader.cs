@@ -29,6 +29,12 @@ public class SceneLoader : Singleton<SceneLoader>
 
     void OnSceneChange(Scene scene1, Scene scene2)
     {
+        if (!gameObject.activeInHierarchy)
+        {
+            SceneManager.activeSceneChanged -= OnSceneChange;
+            return;
+        }
+
         if(loading)
             StartCoroutine(FinishLoadingAnimation());
     }
