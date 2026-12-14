@@ -22,21 +22,24 @@ public class DataManager : Singleton<DataManager>
         LoadGame();
     }
 
-    void OnEnable()
+    /*void OnEnable()
     {
         SceneManager.sceneUnloaded += OnSceneUnload;
-    }
+    }*/
 
     void OnApplicationQuit()
     {
         SaveGame();
     }
 
-    void OnSceneUnload(Scene scene)
+    /*void OnSceneUnload(Scene scene)
     {
         SceneManager.sceneUnloaded -= OnSceneUnload;
         SaveGame();
-    }
+    }*/
+    void OnEnable() => SceneManager.sceneUnloaded += OnSceneUnload;
+    void OnDisable() => SceneManager.sceneUnloaded -= OnSceneUnload;
+    void OnSceneUnload(Scene scene) => SaveGame();
 
     public void NewGame()
     {

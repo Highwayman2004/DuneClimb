@@ -21,19 +21,24 @@ public class SceneLoader : Singleton<SceneLoader>
     SceneType currentType = SceneType.Garage;
     bool loading = false;
 
+
+    void OnEnable() => SceneManager.activeSceneChanged += OnSceneChange;
+    void OnDisable() => SceneManager.activeSceneChanged -= OnSceneChange;
+
+
     void Start()
     {
         LoadSceneAsync(SceneType.Garage);
-        SceneManager.activeSceneChanged += OnSceneChange;
+        //SceneManager.activeSceneChanged += OnSceneChange;
     }
 
     void OnSceneChange(Scene scene1, Scene scene2)
     {
-        if (!gameObject.activeInHierarchy)
+        /*if (!gameObject.activeInHierarchy)
         {
             SceneManager.activeSceneChanged -= OnSceneChange;
             return;
-        }
+        }*/
 
         if(loading)
             StartCoroutine(FinishLoadingAnimation());
