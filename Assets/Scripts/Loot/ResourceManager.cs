@@ -10,7 +10,7 @@ public class ResourceManager : Singleton<ResourceManager>
 
     public event Action OnResourceChange;
 
-    void Start()
+    void Awake()
     {
         if (DataManager.Instance.Data.scrap <= 0)
             DataManager.Instance.Data.scrap = startingResources;

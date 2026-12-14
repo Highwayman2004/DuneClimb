@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeSO
   key: mega_magnet
   upgradeName: MEGA MAGNET
-  icon: {fileID: 21300000, guid: 54f54594aa39b5f489760cebdb960d9b, type: 3}
+  icon: {fileID: 21300000, guid: 61ca10709a6b23e41a37e4b06c66505b, type: 3}
   startingLevel: 5
   upgradeCost: 050000000f000000190000002300000032000000i
   upgradeValues:

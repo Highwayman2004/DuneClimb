@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeSO
   key: pickup
   upgradeName: PICKUP DISTANCE
-  icon: {fileID: 21300000, guid: 54f54594aa39b5f489760cebdb960d9b, type: 3}
-  startingLevel: 5
+  icon: {fileID: 21300000, guid: a3c3bcf9c6b88b444b7d1afe12c34cd9, type: 3}
+  startingLevel: 4
   upgradeCost: 050000000f000000190000002300000032000000i
   upgradeValues:
   - 0.1

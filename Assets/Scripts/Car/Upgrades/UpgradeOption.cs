@@ -73,7 +73,7 @@ public class UpgradeOption : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     void UpdateVisuals()
     {
         descriptionText.text = upgrade.GetDescription();
-        costText.text = upgrade.FullyUpgraded ? "MAX" : upgrade.CurrentCost.ToString();
+        costText.text = upgrade.FullyUpgraded ? "MAX " : $"{upgrade.CurrentCost} <sprite name=\"scrap\", tint>";
         levelText.text = $"LVL {upgrade.CurrentLevel}/{upgrade.MaxLevel}";
     }
 }

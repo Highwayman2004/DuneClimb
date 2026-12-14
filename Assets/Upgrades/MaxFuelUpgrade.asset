@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeSO
   key: max_fuel
   upgradeName: MAX FUEL
-  icon: {fileID: 21300000, guid: 54f54594aa39b5f489760cebdb960d9b, type: 3}
-  startingLevel: 5
+  icon: {fileID: 21300000, guid: 614fb3bb8f85ddd4d956b95ce57f0fe2, type: 3}
+  startingLevel: 2
   upgradeCost: 050000000f000000190000002300000032000000i
   upgradeValues:
   - 0.2

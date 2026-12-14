@@ -16,7 +16,7 @@ public class UpgradeScreen : MonoBehaviour
 
     void UpdateVisuals()
     {
-        resourceText.text = ResourceManager.Instance.Resources.ToString();
+        resourceText.text = $"<size=16>you have:  </size>{ResourceManager.Instance.Resources} <sprite name=\"scrap\", tint>";
     }
 
     void SetUpgrades()

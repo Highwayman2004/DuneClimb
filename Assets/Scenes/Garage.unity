@@ -1779,10 +1779,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 100
+  m_text: '<size=16>you have:  </size>100<sprite name="scrap", tint>'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5983df789b068184fb632b16f8c9466a, type: 2}
+  m_sharedMaterial: {fileID: 6724120202521783047, guid: 5983df789b068184fb632b16f8c9466a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1816,14 +1816,14 @@ MonoBehaviour:
   m_HorizontalAlignment: 4
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 17.11
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -2118,12 +2118,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeManager
   upgradeList:
-  - {fileID: 11400000, guid: 5b69e0905a1e60d4fa6741796d9d2072, type: 2}
   - {fileID: 11400000, guid: 18e526ad4f2ee8e4481c012553141e4e, type: 2}
-  - {fileID: 11400000, guid: 68f92f862425d534d88959fd7b467484, type: 2}
+  - {fileID: 11400000, guid: 5b69e0905a1e60d4fa6741796d9d2072, type: 2}
+  - {fileID: 11400000, guid: cf7741960c1eb83468112ee41a465e2d, type: 2}
   - {fileID: 11400000, guid: 2fe8b5fdcaa04e146b85317ebd80cd0e, type: 2}
   - {fileID: 11400000, guid: 84c6e1fcca22e264d8e38b5ca7c07c67, type: 2}
-  - {fileID: 11400000, guid: cf7741960c1eb83468112ee41a465e2d, type: 2}
+  - {fileID: 11400000, guid: 68f92f862425d534d88959fd7b467484, type: 2}
 --- !u!4 &834386500
 Transform:
   m_ObjectHideFlags: 0
