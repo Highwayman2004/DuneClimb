@@ -4,7 +4,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class StartManager : MonoBehaviour
 {
-    [SerializeField] XRSimpleInteractable interactable;
+    [SerializeField] XRBaseInteractable interactable;
 
     void Start()
     {
